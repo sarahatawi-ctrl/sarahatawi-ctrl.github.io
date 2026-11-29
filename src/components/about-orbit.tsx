@@ -67,7 +67,7 @@ const text = {
     chaptersTitle: 'What shaped me',
     chapters: [
       { tag: 'Degree', name: 'Princess Nourah University', note: 'B.Sc. Computer Science', cat: 'violet' },
-      { tag: 'Community', name: 'GDGoC', note: 'Leader & mentor, Core Team 2023–2024', cat: 'lead' },
+      { tag: 'Community', name: 'GDGoC', note: 'Team member → leader → mentor', cat: 'lead' },
       { tag: 'Co-op', name: 'STC × TCS', note: 'Enterprise applications sector', cat: 'design' },
       { tag: 'Camp', name: 'Tuwaiq Academy', note: 'Emerging Technologies & Virtual Worlds', cat: 'xr' },
     ],
@@ -95,7 +95,7 @@ const text = {
     chaptersTitle: 'محطات صنعتني',
     chapters: [
       { tag: 'الدرجة', name: 'جامعة الأميرة نورة', note: 'بكالوريوس علوم الحاسب', cat: 'violet' },
-      { tag: 'المجتمع', name: 'GDGoC', note: 'قائدة ومرشدة، الفريق الأساسي 2023–2024', cat: 'lead' },
+      { tag: 'المجتمع', name: 'GDGoC', note: 'عضوة ← قائدة ← مرشدة', cat: 'lead' },
       { tag: 'التدريب', name: 'STC × TCS', note: 'قطاع التطبيقات المؤسسية', cat: 'design' },
       { tag: 'المعسكر', name: 'أكاديمية طويق', note: 'التقنيات الناشئة والعوالم الافتراضية', cat: 'xr' },
     ],

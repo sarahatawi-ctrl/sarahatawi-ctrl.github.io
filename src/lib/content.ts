@@ -334,6 +334,7 @@ export const projects: Project[] = [
 ];
 
 export type EducationEntry = {
+  logo?: OrgLogo;
   id: string;
   institution: Localized;
   program: Localized;
@@ -345,6 +346,7 @@ export type EducationEntry = {
 export const education: EducationEntry[] = [
   {
     id: 'pnu',
+    logo: { src: 'logos/pnu.svg', alt: 'Princess Nourah bint Abdulrahman University' },
     institution: { en: 'Princess Nourah bint Abdulrahman University', ar: 'جامعة الأميرة نورة بنت عبدالرحمن' },
     program: { en: 'Computer Science', ar: 'علوم الحاسب' },
     type: { en: 'Bachelor’s degree', ar: 'درجة البكالوريوس' },
@@ -352,6 +354,7 @@ export const education: EducationEntry[] = [
   },
   {
     id: 'tuwaiq',
+    logo: { src: 'logos/tuwaiq.webp', alt: 'Tuwaiq Academy' },
     institution: { en: 'Tuwaiq Academy', ar: 'أكاديمية طويق' },
     program: { en: 'Emerging Technologies and Virtual Worlds', ar: 'التقنيات الناشئة والعوالم الافتراضية' },
     type: { en: 'Intensive Training Camp', ar: 'معسكر تدريبي مكثّف' },
@@ -362,6 +365,7 @@ export const education: EducationEntry[] = [
 
 export const experience = [
   {
+    logos: [{ src: 'logos/stc.svg', alt: 'STC' }, { src: 'logos/tcs.svg', alt: 'Tata Consultancy Services' }],
     name: 'Cooperative Training Intern — Tata Consultancy Services (TCS) | STC',
     arabicName: 'متدربة تدريب تعاوني — تاتا للخدمات الاستشارية (TCS) | STC',
     role: { en: 'Applications Sector', ar: 'قطاع التطبيقات' },
@@ -373,44 +377,35 @@ export const experience = [
 ];
 
 
+export type OrgLogo = { src: string; alt: string };
+
 export type LeadershipCard = {
   id: string;
   organization: Localized;
-  logo: string;
+  abbr?: string;
+  logo: OrgLogo;
   role: Localized;
   period?: Localized;
-  location?: Localized;
+  /** Step in the GDGoC growth path (1 member → 2 leader → 3 mentor). */
+  growth?: 1 | 2 | 3;
+  /** Most recent role, shown without a date when none is recorded. */
+  latest?: boolean;
   backDetails: Localized;
   skills?: Localized;
   certificates: { src: string; alt: Localized }[];
   linkedinUrl?: string;
 };
 
+/** In chronological order, earliest first. */
 export const leadershipCards: LeadershipCard[] = [
   {
-    id: 'gdgoc-leader',
-    organization: { en: 'GDGoC at PNU', ar: 'GDGoC في جامعة الأميرة نورة' },
-    logo: 'GDG',
-    role: { en: 'Leader', ar: 'قائدة' },
-    period: { en: 'Sep 2024 – Jun 2025', ar: 'سبتمبر 2024 – يونيو 2025' },
-    location: { en: 'Riyadh, Saudi Arabia · Hybrid', ar: 'الرياض، المملكة العربية السعودية · هجين' },
-    backDetails: {
-      en: 'Led a 35-member student team and organized more than 10 technical events and workshops attended by over 200 students. Contributed to the community’s growth and supported the team through leadership, dedication, and impactful initiatives.',
-      ar: 'قدت فريقًا طلابيًا من 35 عضوًا ونظمت أكثر من 10 فعاليات وورش تقنية حضرها أكثر من 200 طالب وطالبة، وأسهمت في نمو المجتمع ودعمت الفريق بالقيادة والتفاني والمبادرات المؤثرة.',
-    },
-    certificates: [
-      { src: 'leadership/certificates/gdgoc-leader-2024.png', alt: { en: 'GDGoC Leader Certificate 2024', ar: 'شهادة قائدة GDGoC لعام 2024' } },
-      { src: 'leadership/certificates/gdgoc-outstanding-leadership-2024-2025.png', alt: { en: 'GDGoC Outstanding Leadership Certificate 2024–2025', ar: 'شهادة القيادة المتميزة في GDGoC لعام 2024⁠–⁠2025' } },
-    ],
-    linkedinUrl: 'https://www.linkedin.com/company/google-developer-groups-at-pnu/posts/?feedView=all',
-  },
-  {
     id: 'gdgoc-core-team',
-    organization: { en: 'GDGoC / GDSC at PNU', ar: 'GDGoC / GDSC في جامعة الأميرة نورة' },
-    logo: 'GDG',
-    role: { en: 'Core Team Member', ar: 'عضو في الفريق الأساسي' },
+    organization: { en: 'Google Developer Group on Campus at PNU', ar: 'Google Developer Group on Campus at PNU' },
+    abbr: 'GDGoC',
+    logo: { src: 'logos/gdg-mark.svg', alt: 'Google Developer Groups' },
+    role: { en: 'Team Member', ar: 'عضوة في الفريق' },
     period: { en: 'Sep 2023 – Jun 2024', ar: 'سبتمبر 2023 – يونيو 2024' },
-    location: { en: 'Riyadh, Saudi Arabia · Hybrid', ar: 'الرياض، المملكة العربية السعودية · هجين' },
+    growth: 1,
     backDetails: {
       en: 'Served on the Core Team during the 2023–2024 academic year, contributing to club activities and initiatives and supporting the student developer community through technical and community-focused events.',
       ar: 'عملت ضمن الفريق الأساسي خلال العام الأكاديمي 2023⁠–⁠2024، وساهمت في أنشطة النادي ومبادراته ودعمت مجتمع المطورين الطلابي من خلال الفعاليات التقنية والمجتمعية.',
@@ -425,37 +420,28 @@ export const leadershipCards: LeadershipCard[] = [
     linkedinUrl: 'https://www.linkedin.com/company/google-developer-groups-at-pnu/posts/?feedView=all',
   },
   {
-    id: 'gdgoc-mentor',
-    organization: { en: 'GDGoC at PNU', ar: 'GDGoC في جامعة الأميرة نورة' },
-    logo: 'GDG',
-    role: { en: 'Organizing Team Mentor', ar: 'مرشدة فريق التنظيم' },
+    id: 'gdgoc-leader',
+    organization: { en: 'Google Developer Group on Campus at PNU', ar: 'Google Developer Group on Campus at PNU' },
+    abbr: 'GDGoC',
+    logo: { src: 'logos/gdg-mark.svg', alt: 'Google Developer Groups' },
+    role: { en: 'Team Leader', ar: 'قائدة الفريق' },
+    period: { en: 'Sep 2024 – Jun 2025', ar: 'سبتمبر 2024 – يونيو 2025' },
+    growth: 2,
     backDetails: {
-      en: 'Provided guidance and support to the Events Committee, sharing experience and helping the team plan and deliver engaging events and initiatives for the GDGoC community.',
-      ar: 'قدمت الإرشاد والدعم للجنة الفعاليات، وشاركت خبرتها وساعدت الفريق على تخطيط وتنفيذ فعاليات ومبادرات جاذبة لمجتمع GDGoC.',
+      en: 'Led a 35-member student team and organized more than 10 technical events and workshops attended by over 200 students. Contributed to the community’s growth and supported the team through leadership, dedication, and impactful initiatives.',
+      ar: 'قدت فريقًا طلابيًا من 35 عضوًا ونظمت أكثر من 10 فعاليات وورش تقنية حضرها أكثر من 200 طالب وطالبة، وأسهمت في نمو المجتمع ودعمت الفريق بالقيادة والتفاني والمبادرات المؤثرة.',
     },
-    skills: { en: 'Mentoring · Strategic Planning · Event Planning · Team Coordination', ar: 'الإرشاد · التخطيط الاستراتيجي · تخطيط الفعاليات · تنسيق الفريق' },
-    certificates: [],
+    certificates: [
+      { src: 'leadership/certificates/gdgoc-leader-2024.png', alt: { en: 'GDGoC Leader Certificate 2024', ar: 'شهادة قائدة GDGoC لعام 2024' } },
+      { src: 'leadership/certificates/gdgoc-outstanding-leadership-2024-2025.png', alt: { en: 'GDGoC Outstanding Leadership Certificate 2024–2025', ar: 'شهادة القيادة المتميزة في GDGoC لعام 2024⁠–⁠2025' } },
+    ],
     linkedinUrl: 'https://www.linkedin.com/company/google-developer-groups-at-pnu/posts/?feedView=all',
   },
   {
-    id: 'ajyalna',
-    organization: { en: 'Ajyalna Alwaidah', ar: 'أجيالنا الواعدة' },
-    logo: 'أجيالنا',
-    role: { en: 'Leader of the Quality and Development Committee', ar: 'قائدة لجنة الجودة والتطوير' },
-    period: { en: 'Jul 2025 – Sep 2025', ar: 'يوليو 2025 – سبتمبر 2025' },
-    location: { en: 'Riyadh, Saudi Arabia', ar: 'الرياض، المملكة العربية السعودية' },
-    backDetails: {
-      en: 'Led programs that helped new students in Princess Nourah University’s College of Computer and Information Sciences navigate their new major and academic life.',
-      ar: 'قدت برامج ساعدت الطالبات المستجدات في كلية علوم الحاسب والمعلومات بجامعة الأميرة نورة على التكيف مع تخصصهن الجديد والحياة الأكاديمية.',
-    },
-    certificates: [],
-    linkedinUrl: 'https://www.linkedin.com/company/أجيالُنا-الواعدة-ajyalna-alwaidah/posts/?feedView=all',
-  },
-  {
     id: 'student-council',
-    organization: { en: 'Princess Nourah bint Abdulrahman University', ar: 'جامعة الأميرة نورة بنت عبدالرحمن' },
-    logo: 'PNU',
-    role: { en: 'Student Council Member', ar: 'عضو المجلس الطلابي' },
+    organization: { en: 'Student Advisory Council · PNU', ar: 'المجلس الاستشاري الطلابي · جامعة الأميرة نورة' },
+    logo: { src: 'logos/pnu.svg', alt: 'Princess Nourah bint Abdulrahman University' },
+    role: { en: 'Member', ar: 'عضوة' },
     period: { en: 'Jan 2025 – Jul 2025', ar: 'يناير 2025 – يوليو 2025' },
     backDetails: {
       en: 'Actively represented student interests by working closely with university leadership to enhance student life and foster campus engagement.',
@@ -464,6 +450,35 @@ export const leadershipCards: LeadershipCard[] = [
     certificates: [
       { src: 'leadership/certificates/student-council.png', alt: { en: 'Student Council appreciation certificate', ar: 'شهادة شكر وتقدير من المجلس الطلابي' } },
     ],
+  },
+  {
+    id: 'ajyalna',
+    organization: { en: 'Ajyalna Alwaidah', ar: 'أجيالنا الواعدة' },
+    logo: { src: 'logos/ajyalna.jpg', alt: 'Ajyalna Alwaidah' },
+    role: { en: 'Leader of the Quality and Development Committee', ar: 'قائدة لجنة الجودة والتطوير' },
+    period: { en: 'Jul 2025 – Sep 2025', ar: 'يوليو 2025 – سبتمبر 2025' },
+    backDetails: {
+      en: 'Led programs that helped new students in Princess Nourah University’s College of Computer and Information Sciences navigate their new major and academic life.',
+      ar: 'قدت برامج ساعدت الطالبات المستجدات في كلية علوم الحاسب والمعلومات بجامعة الأميرة نورة على التكيف مع تخصصهن الجديد والحياة الأكاديمية.',
+    },
+    certificates: [],
+    linkedinUrl: 'https://www.linkedin.com/company/أجيالُنا-الواعدة-ajyalna-alwaidah/posts/?feedView=all',
+  },
+  {
+    id: 'gdgoc-mentor',
+    organization: { en: 'Google Developer Group on Campus at PNU', ar: 'Google Developer Group on Campus at PNU' },
+    abbr: 'GDGoC',
+    logo: { src: 'logos/gdg-mark.svg', alt: 'Google Developer Groups' },
+    role: { en: 'Community Mentor', ar: 'مرشدة في المجتمع' },
+    growth: 3,
+    latest: true,
+    backDetails: {
+      en: 'Provided guidance and support to the Events Committee, sharing experience and helping the team plan and deliver engaging events and initiatives for the GDGoC community.',
+      ar: 'قدمت الإرشاد والدعم للجنة الفعاليات، وشاركت خبرتها وساعدت الفريق على تخطيط وتنفيذ فعاليات ومبادرات جاذبة لمجتمع GDGoC.',
+    },
+    skills: { en: 'Mentoring · Strategic Planning · Event Planning · Team Coordination', ar: 'الإرشاد · التخطيط الاستراتيجي · تخطيط الفعاليات · تنسيق الفريق' },
+    certificates: [],
+    linkedinUrl: 'https://www.linkedin.com/company/google-developer-groups-at-pnu/posts/?feedView=all',
   },
 ];
 
@@ -496,7 +511,7 @@ export const copy = {
     viewCase: 'View case study',
     aboutLabel: 'A little context',
      aboutBody: 'A Computer Science graduate from Princess Nourah bint Abdulrahman University. I love turning ideas into digital experiences people enjoy using, from mobile applications that fit into everyday life to extended reality experiences you can step inside, always with close attention to detail and to the people on the other side of the screen.',
-     aboutBody2: 'Completed cooperative training at STC in partnership with Tata Consultancy Services within the applications sector. Previously served as a Leader and Mentor at Google Developer Groups on Campus (GDGoC), a Member of the Student Advisory Council, and Leader of Quality & Development at the “Ajyalna Alwaidah” initiative. Demonstrates communication, leadership, and problem-solving skills, with a commitment to continuous learning and professional growth.',
+     aboutBody2: 'Completed cooperative training at STC in partnership with Tata Consultancy Services within the applications sector. Previously served as a Leader and Mentor at Google Developer Group on Campus at PNU (GDGoC), a Member of the Student Advisory Council, and Leader of Quality & Development at the “Ajyalna Alwaidah” initiative. Demonstrates communication, leadership, and problem-solving skills, with a commitment to continuous learning and professional growth.',
     currently: 'Currently exploring',
      focus: 'Application development, XR development across virtual and augmented reality, immersive interaction in Unity, and continuous professional growth.',
     experience: 'Cooperative Training',
@@ -560,7 +575,7 @@ export const copy = {
     viewCase: 'استعرض المشروع',
     aboutLabel: 'نبذة عني',
      aboutBody: 'خريجة علوم الحاسب من جامعة الأميرة نورة بنت عبدالرحمن. أحب تحويل الأفكار إلى تجارب رقمية يستمتع الناس باستخدامها، من تطبيقات الجوال التي تصبح جزءًا من يومهم، إلى تجارب الواقع الممتد التي يعيشونها بكل حواسهم، مع عناية دائمة بالتفاصيل وبالإنسان الذي يقف خلف الشاشة.',
-     aboutBody2: 'أكملت التدريب التعاوني في STC بالشراكة مع شركة تاتا للخدمات الاستشارية ضمن قطاع التطبيقات. وسبق أن عملت قائدة ومرشدة في مجتمع مطوري Google في الحرم الجامعي (GDGoC)، وعضوًا في المجلس الاستشاري الطلابي، وقائدة للجودة والتطوير في مبادرة «أجيالنا الواعدة». أتمتع بمهارات التواصل والقيادة وحل المشكلات، مع التزام بالتعلم المستمر والنمو المهني.',
+     aboutBody2: 'أكملت التدريب التعاوني في STC بالشراكة مع شركة تاتا للخدمات الاستشارية ضمن قطاع التطبيقات. وسبق أن عملت قائدة ومرشدة في Google Developer Group on Campus at PNU (GDGoC)، وعضوًا في المجلس الاستشاري الطلابي، وقائدة للجودة والتطوير في مبادرة «أجيالنا الواعدة». أتمتع بمهارات التواصل والقيادة وحل المشكلات، مع التزام بالتعلم المستمر والنمو المهني.',
     currently: 'أستكشف حاليًا',
      focus: 'تطوير التطبيقات، وتطوير الواقع الممتد بشقّيه الافتراضي والمعزّز، والتفاعل الغامر باستخدام Unity، والنمو المهني المستمر.',
     experience: 'التدريب التعاوني',

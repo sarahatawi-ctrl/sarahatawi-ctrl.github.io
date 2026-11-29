@@ -5,8 +5,9 @@ import { VscCode } from 'react-icons/vsc';
 import { Link, Route, Switch, useLocation, useParams } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { AboutOrbit } from '@/components/about-orbit';
+import { LeadershipJourney } from '@/components/leadership-journey';
 import { XRHero } from '@/components/xr-hero';
-import { copy, education, experience, projects, leadershipCards, type LeadershipCard, type Language, type Project, type ProjectMedia, workshops } from '@/lib/content';
+import { copy, education, experience, projects, type Language, type Project, type ProjectMedia, workshops } from '@/lib/content';
 
 type Localized = { en: string; ar: string };
 
@@ -437,77 +438,6 @@ function ProjectMediaGallery({ media, lang, compact = false }: { media: ProjectM
 }
 
 
-function LeadershipFlipCard({ card, lang }: { card: LeadershipCard; lang: Language }) {
-  const [isFlipped, setIsFlipped] = useState(false);
-
-  return (
-      <article className={`flip-card group relative h-[340px] w-full ${isFlipped ? 'is-flipped' : ''}`} data-testid={`flipcard-${card.id}`}>
-        <div className="flip-card__inner">
-          <div className="flip-card__front absolute inset-0 flex flex-col justify-between border border-border/70 bg-card p-6 transition-colors hover:border-primary/50 sm:p-8" aria-hidden={isFlipped}>
-            <div>
-              <div className="flex items-start justify-between">
-                <span className="leadership-logo" aria-hidden="true">{card.logo}</span>
-                {card.period && <span className="font-mono-custom text-[10px] text-muted-foreground">{localized(card.period, lang)}</span>}
-              </div>
-              <p className="mt-8 text-[10px] uppercase tracking-[0.14em] text-primary">{localized(card.organization, lang)}</p>
-              <h3 className="mt-3 font-display text-2xl text-foreground sm:text-3xl">{localized(card.role, lang)}</h3>
-              {card.location && <p className="mt-4 text-xs leading-5 text-muted-foreground">{localized(card.location, lang)}</p>}
-            </div>
-            <div className="flex items-center justify-between border-t border-border/50 pt-5">
-              {card.linkedinUrl ? (
-                <a href={card.linkedinUrl} target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-primary" aria-label="LinkedIn" data-testid={`link-linkedin-${card.id}`}>
-                  <Linkedin className="h-4 w-4" />
-                </a>
-              ) : <div />}
-              <button
-                type="button"
-                onClick={() => setIsFlipped(true)}
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-primary transition-colors hover:text-primary/80"
-                aria-label={lang === 'ar' ? 'عرض التفاصيل' : 'View details'}
-                aria-pressed={isFlipped}
-                tabIndex={isFlipped ? -1 : 0}
-              >
-                {lang === 'ar' ? 'التفاصيل' : 'Details'} {lang === 'ar' ? <ArrowLeft className="h-3 w-3" /> : <ArrowRight className="h-3 w-3" />}
-              </button>
-            </div>
-          </div>
-
-          <div className="flip-card__back absolute inset-0 flex flex-col justify-between border border-primary/50 bg-secondary/30 p-6 sm:p-8" aria-hidden={!isFlipped}>
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-primary">{localized(card.organization, lang)}</p>
-              <h3 className="mt-2 font-display text-xl text-foreground">{localized(card.role, lang)}</h3>
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">{localized(card.backDetails, lang)}</p>
-              {card.skills && <p className="mt-4 text-[11px] leading-5 text-primary/80">{localized(card.skills, lang)}</p>}
-
-              {card.certificates && card.certificates.length > 0 && (
-                <div className="mt-6">
-                  <p className="mb-3 font-mono-custom text-[10px] uppercase tracking-[0.12em] text-foreground/60">{lang === 'ar' ? 'الشهادات' : 'Certificates'}</p>
-                  <div className="flex flex-wrap gap-3">
-                    {card.certificates.map((cert, idx) => (
-                      <img key={idx} src={`${import.meta.env.BASE_URL}${cert.src}`} alt={localized(cert.alt, lang)} title={localized(cert.alt, lang)} className="leadership-certificate-thumb" />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="flex items-center justify-end border-t border-border/50 pt-5">
-              <button
-                type="button"
-                onClick={() => setIsFlipped(false)}
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-foreground/70 transition-colors hover:text-foreground"
-                aria-label={lang === 'ar' ? 'الرجوع' : 'Go back'}
-                tabIndex={isFlipped ? 0 : -1}
-              >
-                {lang === 'ar' ? <ArrowRight className="h-3 w-3" /> : <ArrowLeft className="h-3 w-3" />} {lang === 'ar' ? 'رجوع' : 'Back'}
-              </button>
-            </div>
-          </div>
-        </div>
-      </article>
-  );
-}
-
 function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Language) => void }) {
   const c = copy[lang];
   const [expanded, setExpanded] = useState<number | null>(null);
@@ -550,6 +480,11 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
                   <span className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{localized(item.role, lang)}</span>
                   <span className="ms-3 text-xs text-primary">{String(index + 1).padStart(2, '0')}</span>
                   <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground">{localized(item.note, lang)}</p>
+                  {'logos' in item && item.logos && (
+                    <div className="org-logos org-logos--experience" aria-label={lang === 'ar' ? 'الجهات' : 'Organizations'}>
+                      {item.logos.map((logo) => <span key={logo.src} className="org-logo org-logo--wide"><img src={`${import.meta.env.BASE_URL}${logo.src}`} alt={logo.alt} loading="lazy" /></span>)}
+                    </div>
+                  )}
                 </div>
               ))}
               </div>
@@ -572,7 +507,9 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
                   <Reveal key={entry.id} className="h-full">
                     <article className={`education-card education-card--${entry.kind} relative flex h-full flex-col border border-border/80 p-6 sm:p-8`} data-testid={`card-education-${entry.id}`}>
                       <div className="flex items-start justify-between gap-4">
-                        <span className="grid h-11 w-11 place-items-center border border-primary/50 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                        {entry.logo
+                          ? <span className="org-logo org-logo--edu"><img src={`${import.meta.env.BASE_URL}${entry.logo.src}`} alt={entry.logo.alt} loading="lazy" /></span>
+                          : <span className="grid h-11 w-11 place-items-center border border-primary/50 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>}
                         <span className={`education-badge education-badge--${entry.kind}`}>{entry.kind === 'degree' ? c.degree : c.training}</span>
                       </div>
                       <p className="mt-8 text-[10px] uppercase tracking-[0.16em] text-primary">{localized(entry.institution, lang)}</p>
@@ -587,20 +524,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
           </div>
         </section>
 
-        <section id="leadership" className="leadership-section border-y border-border/70 bg-card/25">
-          <div className="mx-auto max-w-[1440px] px-6 py-28 sm:px-10 sm:py-40 lg:px-14">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end mb-16">
-              <SectionHeading number="05" className="mb-0">{c.leadership}</SectionHeading>
-              <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.leadershipIntro}</p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {leadershipCards.map((card) => (
-                <LeadershipFlipCard key={card.id} card={card} lang={lang} />
-              ))}
-            </div>
-          </div>
-        </section>
+        <LeadershipJourney lang={lang} intro={c.leadershipIntro} heading={<SectionHeading number="05" id="leadership-heading" className="mb-0">{c.leadership}</SectionHeading>} />
 
 
          <section className="credentials-section mx-auto grid max-w-[1440px] gap-12 px-6 py-28 sm:px-10 sm:py-36 lg:grid-cols-2 lg:px-14" aria-label={lang === 'ar' ? `${c.workshops} و${c.certifications}` : `${c.workshops} and ${c.certifications}`}>
