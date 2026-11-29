@@ -363,11 +363,26 @@ export const education: EducationEntry[] = [
 ];
 
 
-export const experience = [
+export type ExperienceEntry = {
+  name: string;
+  arabicName: string;
+  role: Localized;
+  note?: Localized;
+  logos?: OrgLogo[];
+  current?: boolean;
+};
+
+export const experience: ExperienceEntry[] = [
+  {
+    name: 'King Salman Park Foundation (KSPF)',
+    arabicName: 'مؤسسة حديقة الملك سلمان (KSPF)',
+    role: { en: 'Current training', ar: 'تدريب حالي' },
+    current: true,
+  },
   {
     logos: [{ src: 'logos/stc.svg', alt: 'STC' }, { src: 'logos/tcs.svg', alt: 'Tata Consultancy Services' }],
-    name: 'Cooperative Training Intern — Tata Consultancy Services (TCS) | STC',
-    arabicName: 'متدربة تدريب تعاوني — تاتا للخدمات الاستشارية (TCS) | STC',
+    name: 'Tata Consultancy Services (TCS) × STC',
+    arabicName: 'تاتا للخدمات الاستشارية (TCS)\u00a0×\u00a0STC',
     role: { en: 'Applications Sector', ar: 'قطاع التطبيقات' },
     note: {
       en: 'Contributed to enterprise application development within the STC environment, with hands-on experience in application testing, debugging, technical documentation, and software development workflows.',
@@ -497,7 +512,7 @@ export const copy = {
     enter: 'Enter portfolio',
     choose: 'Choose your language',
     languageNote: 'A personal archive of digital work, learning, and leadership.',
-    nav: ['About', 'Work', 'Cooperative Training', 'Education', 'Contact'],
+    nav: ['About', 'Work', 'Training', 'Education', 'Contact'],
     available: 'Available for meaningful work',
     heroEyebrow: 'Computer Science Graduate · Application Development · XR Development',
     heroTitleA: 'I design the',
@@ -514,10 +529,10 @@ export const copy = {
      aboutBody2: 'Completed cooperative training at STC in partnership with Tata Consultancy Services within the applications sector. Previously served as a Leader and Mentor at Google Developer Group on Campus at PNU (GDGoC), a Member of the Student Advisory Council, and Leader of Quality & Development at the “Ajyalna Alwaidah” initiative. Demonstrates communication, leadership, and problem-solving skills, with a commitment to continuous learning and professional growth.',
     currently: 'Currently exploring',
      focus: 'Application development, XR development across virtual and augmented reality, immersive interaction in Unity, and continuous professional growth.',
-    experience: 'Cooperative Training',
+    experience: 'Training',
     experienceIntro: '',
     leadership: 'Leadership & activities',
-    leadershipIntro: 'The work around the work matters, too.',
+    leadershipIntro: '',
     gdgoc: 'GDGoC journey',
     workshops: 'Workshops',
     certifications: 'Certifications',
@@ -549,7 +564,7 @@ export const copy = {
      interests: 'Interests',
      interestsIntro: 'Where my curiosity and my work meet.',
      education: 'Education',
-     educationIntro: 'Formal study and focused, hands-on training.',
+     educationIntro: '',
      degree: 'University degree',
      training: 'Training camp',
      team: 'Team',
@@ -561,7 +576,7 @@ export const copy = {
     enter: 'الدخول إلى ملف الأعمال',
     choose: 'اختر لغة العرض',
     languageNote: 'أرشيف شخصي للأعمال الرقمية والتعلّم والقيادة.',
-    nav: ['نبذة عني', 'أبرز أعمالي', 'التدريب التعاوني', 'التعليم', 'تواصل معي'],
+    nav: ['نبذة عني', 'أبرز أعمالي', 'التدريب', 'التعليم', 'تواصل معي'],
     available: 'متاحة لفرص عمل هادفة',
     heroEyebrow: 'خريجة علوم الحاسب · تطوير التطبيقات · تطوير الواقع الممتد',
     heroTitleA: 'ساره عطوي',
@@ -578,10 +593,10 @@ export const copy = {
      aboutBody2: 'أكملت التدريب التعاوني في STC بالشراكة مع شركة تاتا للخدمات الاستشارية ضمن قطاع التطبيقات. وسبق أن عملت قائدة ومرشدة في Google Developer Group on Campus at PNU (GDGoC)، وعضوًا في المجلس الاستشاري الطلابي، وقائدة للجودة والتطوير في مبادرة «أجيالنا الواعدة». أتمتع بمهارات التواصل والقيادة وحل المشكلات، مع التزام بالتعلم المستمر والنمو المهني.',
     currently: 'أستكشف حاليًا',
      focus: 'تطوير التطبيقات، وتطوير الواقع الممتد بشقّيه الافتراضي والمعزّز، والتفاعل الغامر باستخدام Unity، والنمو المهني المستمر.',
-    experience: 'التدريب التعاوني',
+    experience: 'التدريب',
     experienceIntro: '',
     leadership: 'القيادة والمبادرات',
-    leadershipIntro: 'فالأثر الحقيقي يتجاوز حدود المشاريع.',
+    leadershipIntro: '',
     gdgoc: 'رحلتي في GDGoC',
     workshops: 'ورش العمل',
     certifications: 'الشهادات المهنية',
@@ -613,7 +628,7 @@ export const copy = {
      interests: 'الاهتمامات',
      interestsIntro: 'حيث يلتقي شغفي بعملي.',
      education: 'التعليم',
-     educationIntro: 'دراسة أكاديمية وتدريب عملي مركّز.',
+     educationIntro: '',
      degree: 'درجة جامعية',
      training: 'معسكر تدريبي',
      team: 'الفريق',

@@ -477,10 +477,10 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
               {experience.map((item, index) => (
                 <div key={item.name} className="experience-item border-b border-border/80 py-7">
                   <span className="block font-display text-3xl leading-tight tracking-[-0.04em]">{lang === 'ar' ? item.arabicName : item.name}</span>
-                  <span className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{localized(item.role, lang)}</span>
+                  <span className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{item.current && <i className="experience-current" aria-hidden="true" />}{localized(item.role, lang)}</span>
                   <span className="ms-3 text-xs text-primary">{String(index + 1).padStart(2, '0')}</span>
-                  <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground">{localized(item.note, lang)}</p>
-                  {'logos' in item && item.logos && (
+                  {item.note && <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground">{localized(item.note, lang)}</p>}
+                  {item.logos && (
                     <div className="org-logos org-logos--experience" aria-label={lang === 'ar' ? 'الجهات' : 'Organizations'}>
                       {item.logos.map((logo) => <span key={logo.src} className="org-logo org-logo--wide"><img src={`${import.meta.env.BASE_URL}${logo.src}`} alt={logo.alt} loading="lazy" /></span>)}
                     </div>
@@ -498,7 +498,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
           <div className="mx-auto max-w-[1440px] px-6 py-28 sm:px-10 sm:py-40 lg:px-14">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
               <SectionHeading number="04" id="education-heading" className="mb-0">{c.education}</SectionHeading>
-              <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.educationIntro}</p>
+              {c.educationIntro && <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.educationIntro}</p>}
             </div>
             <div className="mt-16 grid gap-6 md:grid-cols-2">
               {education.map((entry) => {
