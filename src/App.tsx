@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, GraduationCap, Glasses, Users, Smartphone, PenTool, Sparkles, ChevronRight, Github, Linkedin, Mail, Menu, Minus, Phone, Plus, X, Database, Code2, LayoutDashboard, Search, Layers, Box, Cpu, Link as LinkIcon, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, GraduationCap, Glasses, Users, ChevronRight, Github, Linkedin, Mail, Menu, Minus, Phone, Plus, X, Database, Code2, LayoutDashboard, Search, Layers, Box, Cpu, Link as LinkIcon, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { SiAndroidstudio, SiDart, SiFirebase, SiFigma, SiFlutter, SiGithub, SiGooglechrome, SiMeta, SiUnity } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
 import { Link, Route, Switch, useLocation, useParams } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { AboutOrbit } from '@/components/about-orbit';
 import { XRHero } from '@/components/xr-hero';
-import { copy, education, experience, interests, projects, leadershipCards, type LeadershipCard, type Language, type Project, type ProjectMedia, workshops } from '@/lib/content';
+import { copy, education, experience, projects, leadershipCards, type LeadershipCard, type Language, type Project, type ProjectMedia, workshops } from '@/lib/content';
 
 type Localized = { en: string; ar: string };
 
@@ -528,34 +528,10 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
 
         <AboutOrbit lang={lang} heading={<SectionHeading number="01" id="about-heading">{c.aboutLabel}</SectionHeading>} />
 
-        <section id="interests" className="interests-section scroll-mt-20 border-t border-border/70" aria-labelledby="interests-heading">
-          <div className="mx-auto max-w-[1440px] px-6 py-28 sm:px-10 sm:py-36 lg:px-14">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <SectionHeading number="02" id="interests-heading" className="mb-0">{c.interests}</SectionHeading>
-              <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.interestsIntro}</p>
-            </div>
-            <ol className="interest-grid mt-16 grid border-t border-border/80 sm:grid-cols-2 lg:grid-cols-4">
-              {interests.map((interest, index) => {
-                const Icon = ({ apps: Smartphone, ux: PenTool, xr: Glasses, emerging: Sparkles } as const)[interest.id];
-                return (
-                  <li key={interest.id} className="interest-card group border-b border-border/80 p-6 sm:p-8" data-testid={`interest-${interest.id}`}>
-                    <div className="flex items-center justify-between">
-                      <span className="grid h-11 w-11 place-items-center border border-primary/50 text-primary transition-transform duration-500 group-hover:-rotate-6"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-                      <span className="font-mono-custom text-[10px] text-muted-foreground">0{index + 1}</span>
-                    </div>
-                    <h3 className="mt-10 font-display text-2xl leading-tight tracking-[-0.03em] text-foreground">{localized(interest.title, lang)}</h3>
-                    <p className="mt-3 text-sm leading-7 text-muted-foreground">{localized(interest.body, lang)}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
-
         <section id="work" className="scroll-mt-20 border-y border-border/70 bg-card/25" aria-labelledby="work-heading">
           <div className="mx-auto max-w-[1440px] px-6 py-28 sm:px-10 sm:py-40 lg:px-14">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <SectionHeading number="03" id="work-heading" className="mb-0">{c.selected}</SectionHeading>
+              <SectionHeading number="02" id="work-heading" className="mb-0">{c.selected}</SectionHeading>
               {c.selectedIntro && <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.selectedIntro}</p>}
             </div>
             <div className="mt-20 grid gap-10 md:grid-cols-2 md:gap-8 lg:gap-12">
@@ -565,7 +541,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
         </section>
 
         <section id="experience" className="experience-section mx-auto max-w-[1440px] scroll-mt-20 px-6 py-28 sm:px-10 sm:py-40 lg:px-14">
-          <SectionHeading number="04">{c.experience}</SectionHeading>
+          <SectionHeading number="03">{c.experience}</SectionHeading>
              <div className="experience-content grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-start">
                <div className="experience-list border-t border-border/80">
               {experience.map((item, index) => (
@@ -586,7 +562,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
         <section id="education" className="education-section scroll-mt-20 border-t border-border/70" aria-labelledby="education-heading">
           <div className="mx-auto max-w-[1440px] px-6 py-28 sm:px-10 sm:py-40 lg:px-14">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <SectionHeading number="05" id="education-heading" className="mb-0">{c.education}</SectionHeading>
+              <SectionHeading number="04" id="education-heading" className="mb-0">{c.education}</SectionHeading>
               <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.educationIntro}</p>
             </div>
             <div className="mt-16 grid gap-6 md:grid-cols-2">
@@ -614,7 +590,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
         <section id="leadership" className="leadership-section border-y border-border/70 bg-card/25">
           <div className="mx-auto max-w-[1440px] px-6 py-28 sm:px-10 sm:py-40 lg:px-14">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end mb-16">
-              <SectionHeading number="06" className="mb-0">{c.leadership}</SectionHeading>
+              <SectionHeading number="05" className="mb-0">{c.leadership}</SectionHeading>
               <p className="max-w-xs text-sm leading-7 text-muted-foreground">{c.leadershipIntro}</p>
             </div>
 
@@ -631,7 +607,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
           {[{ title: c.workshops, items: workshops, kind: 'workshops' }, { title: c.certifications, items: [], kind: 'certifications' }].map((group) => (
              <div key={group.title} className={`${group.kind === 'certifications' ? 'certifications-panel lg:col-span-2' : 'workshops-panel'} border-t border-border pt-6`}>
               <div className="flex items-center justify-between">
-                 <SectionHeading number={group.kind === 'certifications' ? '08' : '07'} className="mb-0">{group.title}</SectionHeading>
+                 <SectionHeading number={group.kind === 'certifications' ? '07' : '06'} className="mb-0">{group.title}</SectionHeading>
                 <span className="font-mono-custom text-[10px] text-muted-foreground">/ 0{group.kind === 'certifications' ? certificateAssets.length : group.items.length}</span>
               </div>
               {group.kind === 'certifications' ? (
@@ -654,7 +630,7 @@ function HomePage({ lang, onChange }: { lang: Language; onChange: (language: Lan
 
          <section id="contact" className="contact-section contact-section--final scroll-mt-20 border-t border-border/70" aria-labelledby="contact-heading">
           <div className="mx-auto max-w-[1440px] px-6 py-32 sm:px-10 sm:py-48 lg:px-14">
-            <SectionHeading number="09" id="contact-heading">{c.contactLabel}</SectionHeading>
+            <SectionHeading number="08" id="contact-heading">{c.contactLabel}</SectionHeading>
             <div className="mt-16 grid gap-10 border-t border-border pt-7 md:grid-cols-[1fr_auto] md:items-end">
               <p className="max-w-md text-sm leading-7 text-muted-foreground">{c.contactBody}</p>
               <a href="mailto:srh.alatwi@gmail.com" className="group inline-flex w-fit items-center gap-4 border-b border-primary pb-3 text-sm text-foreground transition-colors hover:text-primary" data-testid="link-say-hello">

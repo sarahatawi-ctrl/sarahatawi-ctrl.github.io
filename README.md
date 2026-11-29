@@ -11,7 +11,7 @@ projects and case studies, experience, education, leadership and the interface c
 Images and video are in `public/`.
 
 To link a project's repository, set `repositoryUrl` on that project
-(for example Captain Crew, which currently shows "Repository coming soon").
+(for example Cabin Crew, which currently shows "Repository coming soon").
 
 ## Run locally
 ```bash

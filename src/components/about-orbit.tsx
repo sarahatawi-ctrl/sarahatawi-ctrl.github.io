@@ -53,7 +53,6 @@ const text = {
     facts: [
       { k: 'Studied', v: 'Computer Science · PNU' },
       { k: 'Trained', v: 'STC × TCS · Tuwaiq Academy' },
-      { k: 'Builds', v: 'Apps · XR · Interfaces' },
     ],
     orbitTitle: 'Skill orbit',
     orbitHint: 'Pick an orbit',
@@ -82,7 +81,6 @@ const text = {
     facts: [
       { k: 'الدراسة', v: 'علوم الحاسب · جامعة الأميرة نورة' },
       { k: 'التدريب', v: 'STC × TCS · أكاديمية طويق' },
-      { k: 'أبني', v: 'تطبيقات · واقع ممتد · واجهات' },
     ],
     orbitTitle: 'مدار المهارات',
     orbitHint: 'اختر مدارًا',

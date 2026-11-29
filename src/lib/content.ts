@@ -246,10 +246,10 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'captain-crew',
+    slug: 'cabin-crew',
     index: '04',
-    title: 'Captain Crew',
-    arabicTitle: 'كابتن كرو',
+    title: 'Cabin Crew',
+    arabicTitle: 'كابين كرو',
     category: 'Virtual Reality · Team Project',
     arabicCategory: 'الواقع الافتراضي · مشروع جماعي',
     context: 'Virtual Reality',
@@ -257,10 +257,10 @@ export const projects: Project[] = [
     intro: 'An immersive Virtual Reality experience developed with Unity and Meta Quest 3: an interactive VR environment where participants engage with tasks and activities in a shared virtual experience.',
     arabicIntro: 'تجربة واقع افتراضي غامرة طُوّرت باستخدام Unity لنظارة Meta Quest 3: بيئة افتراضية تفاعلية يشارك فيها المستخدمون في مهام وأنشطة ضمن تجربة افتراضية مشتركة.',
     accent: '#8b5cf6',
-    cardAsset: 'captain-crew/gallery/11_dimmed_aisle.jpg',
-    cardAlt: { en: 'Aircraft cabin aisle in Captain Crew with guided task markers', ar: 'ممر مقصورة الطائرة في كابتن كرو مع علامات إرشادية للمهام' },
-    heroAsset: 'captain-crew/gallery/01_intro.jpg',
-    heroAlt: { en: 'Captain Crew welcome screen inside the virtual aircraft cabin', ar: 'شاشة الترحيب في كابتن كرو داخل مقصورة الطائرة الافتراضية' },
+    cardAsset: 'cabin-crew/gallery/11_dimmed_aisle.jpg',
+    cardAlt: { en: 'Aircraft cabin aisle in Cabin Crew with guided task markers', ar: 'ممر مقصورة الطائرة في كابين كرو مع علامات إرشادية للمهام' },
+    heroAsset: 'cabin-crew/gallery/01_intro.jpg',
+    heroAlt: { en: 'Cabin Crew welcome screen inside the virtual aircraft cabin', ar: 'شاشة الترحيب في كابين كرو داخل مقصورة الطائرة الافتراضية' },
     repositoryPending: true,
     team: [
       { en: 'Sarah Atawi', ar: 'ساره عطوي' },
@@ -278,15 +278,15 @@ export const projects: Project[] = [
       { en: 'GitHub & Collaborative Development', ar: 'GitHub والتطوير التعاوني' },
     ],
     gallery: [
-      { type: 'image', src: 'captain-crew/gallery/01_intro.jpg', alt: { en: 'Welcome screen and simulator rules', ar: 'شاشة الترحيب وتعليمات المحاكي' }, featured: true },
-      { type: 'image', src: 'captain-crew/gallery/02_cabin_markers.jpg', alt: { en: 'Guided task markers along the cabin', ar: 'علامات إرشادية للمهام على امتداد المقصورة' } },
-      { type: 'image', src: 'captain-crew/gallery/03_bins.jpg', alt: { en: 'Overhead bins task', ar: 'مهمة الخزائن العلوية' } },
-      { type: 'image', src: 'captain-crew/gallery/05_equipment.jpg', alt: { en: 'Emergency equipment check', ar: 'فحص معدات الطوارئ' } },
-      { type: 'image', src: 'captain-crew/gallery/06_exit_row.jpg', alt: { en: 'Emergency exit row', ar: 'صف مخرج الطوارئ' } },
-      { type: 'image', src: 'captain-crew/gallery/08_m2_bags.jpg', alt: { en: 'Mission 2: bags in the aisle', ar: 'المهمة الثانية: الحقائب في الممر' } },
-      { type: 'image', src: 'captain-crew/gallery/09_m2_passengers.jpg', alt: { en: 'Mission 2: seated passengers', ar: 'المهمة الثانية: الركاب في مقاعدهم' } },
-      { type: 'image', src: 'captain-crew/gallery/11_dimmed_aisle.jpg', alt: { en: 'Dimmed cabin lighting', ar: 'إضاءة المقصورة الخافتة' } },
-      { type: 'image', src: 'captain-crew/gallery/13_score.jpg', alt: { en: 'Mission debrief with time and score', ar: 'ملخص المهمة مع الوقت والنتيجة' } },
+      { type: 'image', src: 'cabin-crew/gallery/01_intro.jpg', alt: { en: 'Welcome screen and simulator rules', ar: 'شاشة الترحيب وتعليمات المحاكي' }, featured: true },
+      { type: 'image', src: 'cabin-crew/gallery/02_cabin_markers.jpg', alt: { en: 'Guided task markers along the cabin', ar: 'علامات إرشادية للمهام على امتداد المقصورة' } },
+      { type: 'image', src: 'cabin-crew/gallery/03_bins.jpg', alt: { en: 'Overhead bins task', ar: 'مهمة الخزائن العلوية' } },
+      { type: 'image', src: 'cabin-crew/gallery/05_equipment.jpg', alt: { en: 'Emergency equipment check', ar: 'فحص معدات الطوارئ' } },
+      { type: 'image', src: 'cabin-crew/gallery/06_exit_row.jpg', alt: { en: 'Emergency exit row', ar: 'صف مخرج الطوارئ' } },
+      { type: 'image', src: 'cabin-crew/gallery/08_m2_bags.jpg', alt: { en: 'Mission 2: bags in the aisle', ar: 'المهمة الثانية: الحقائب في الممر' } },
+      { type: 'image', src: 'cabin-crew/gallery/09_m2_passengers.jpg', alt: { en: 'Mission 2: seated passengers', ar: 'المهمة الثانية: الركاب في مقاعدهم' } },
+      { type: 'image', src: 'cabin-crew/gallery/11_dimmed_aisle.jpg', alt: { en: 'Dimmed cabin lighting', ar: 'إضاءة المقصورة الخافتة' } },
+      { type: 'image', src: 'cabin-crew/gallery/13_score.jpg', alt: { en: 'Mission debrief with time and score', ar: 'ملخص المهمة مع الوقت والنتيجة' } },
     ],
     keyFeatures: [
       { en: 'Two training missions: pre-flight cabin preparation, and boarding / pre-take-off', ar: 'مهمتان تدريبيتان: تجهيز المقصورة قبل الرحلة، والصعود وما قبل الإقلاع' },
@@ -300,7 +300,7 @@ export const projects: Project[] = [
       overview: {
         label: { en: 'Overview', ar: 'نظرة عامة' },
         title: { en: 'An interactive VR environment for hands-on tasks.', ar: 'بيئة واقع افتراضي تفاعلية للمهام العملية.' },
-        body: { en: 'Captain Crew is an immersive Virtual Reality experience developed with Unity and Meta Quest 3. It places participants inside a virtual aircraft cabin, an interactive environment where they engage with tasks and activities in a shared virtual experience.', ar: 'كابتن كرو تجربة واقع افتراضي غامرة طُوّرت باستخدام Unity لنظارة Meta Quest 3. تضع المشاركين داخل مقصورة طائرة افتراضية، في بيئة تفاعلية يشاركون فيها في مهام وأنشطة ضمن تجربة افتراضية مشتركة.' },
+        body: { en: 'Cabin Crew is an immersive Virtual Reality experience developed with Unity and Meta Quest 3. It places participants inside a virtual aircraft cabin, an interactive environment where they engage with tasks and activities in a shared virtual experience.', ar: 'كابين كرو تجربة واقع افتراضي غامرة طُوّرت باستخدام Unity لنظارة Meta Quest 3. تضع المشاركين داخل مقصورة طائرة افتراضية، في بيئة تفاعلية يشاركون فيها في مهام وأنشطة ضمن تجربة افتراضية مشتركة.' },
       },
       role: {
         label: { en: 'Team', ar: 'الفريق' },
@@ -356,32 +356,9 @@ export const education: EducationEntry[] = [
     program: { en: 'Emerging Technologies and Virtual Worlds', ar: 'التقنيات الناشئة والعوالم الافتراضية' },
     type: { en: 'Intensive Training Camp', ar: 'معسكر تدريبي مكثّف' },
     kind: 'training',
-    note: { en: 'An intensive, hands-on training camp, not a university degree.', ar: 'معسكر تدريبي عملي مكثّف، وليس درجة جامعية.' },
   },
 ];
 
-export const interests = [
-  {
-    id: 'apps',
-    title: { en: 'Application Development', ar: 'تطوير التطبيقات' },
-    body: { en: 'Mobile apps in Flutter and Dart, from clean architecture to API integration and real-time features.', ar: 'تطبيقات جوّال باستخدام Flutter وDart، من البنية النظيفة إلى التكامل مع واجهات برمجة التطبيقات والميزات الفورية.' },
-  },
-  {
-    id: 'xr',
-    title: { en: 'XR Development', ar: 'تطوير الواقع الممتد (XR)' },
-    body: { en: 'Virtual and augmented reality experiences built in Unity with C# for Meta Quest 3, with natural hand interaction, spatial UI and guided, task-based flows.', ar: 'تجارب واقع افتراضي ومعزّز مبنية باستخدام Unity وC# لنظارة Meta Quest 3، مع تفاعل طبيعي باليدين وواجهات مكانية ومسارات تفاعلية موجّهة قائمة على المهام.' },
-  },
-  {
-    id: 'ux',
-    title: { en: 'Interface & Interaction Design', ar: 'تصميم الواجهات والتفاعل' },
-    body: { en: 'User-centred interfaces for apps and immersive experiences: Design Thinking, user research, prototyping and usability testing in Figma, with careful Arabic RTL support.', ar: 'واجهات تتمحور حول المستخدم للتطبيقات والتجارب الغامرة: التفكير التصميمي وأبحاث المستخدم والنمذجة الأولية واختبار قابلية الاستخدام في Figma، مع عناية خاصة بالعربية واتجاه الكتابة من اليمين إلى اليسار.' },
-  },
-  {
-    id: 'emerging',
-    title: { en: 'Emerging Technologies', ar: 'التقنيات الناشئة' },
-    body: { en: 'Curious about where new platforms are heading, and how to turn them into useful, human experiences.', ar: 'شغف بمعرفة اتجاه المنصات الجديدة، وكيف نحوّلها إلى تجارب مفيدة وإنسانية.' },
-  },
-] as const;
 
 export const experience = [
   {
@@ -515,10 +492,10 @@ export const copy = {
     contactMe: 'Contact me',
     scroll: 'Scroll to explore',
      selected: 'Selected Work',
-    selectedIntro: 'Studies in making complex things feel considered, from mobile apps to virtual reality.',
+    selectedIntro: '',
     viewCase: 'View case study',
     aboutLabel: 'A little context',
-     aboutBody: 'Computer Science graduate from Princess Nourah bint Abdulrahman University focused on application development and XR development. Experienced in developing mobile applications using Flutter and Dart, building immersive Virtual Reality experiences in Unity for Meta Quest 3, and designing user-centered interfaces using Figma.',
+     aboutBody: 'A Computer Science graduate from Princess Nourah bint Abdulrahman University. I love turning ideas into digital experiences people enjoy using, from mobile applications that fit into everyday life to extended reality experiences you can step inside, always with close attention to detail and to the people on the other side of the screen.',
      aboutBody2: 'Completed cooperative training at STC in partnership with Tata Consultancy Services within the applications sector. Previously served as a Leader and Mentor at Google Developer Groups on Campus (GDGoC), a Member of the Student Advisory Council, and Leader of Quality & Development at the “Ajyalna Alwaidah” initiative. Demonstrates communication, leadership, and problem-solving skills, with a commitment to continuous learning and professional growth.',
     currently: 'Currently exploring',
      focus: 'Application development, XR development across virtual and augmented reality, immersive interaction in Unity, and continuous professional growth.',
@@ -579,10 +556,10 @@ export const copy = {
     contactMe: 'تواصل معي',
     scroll: 'مرّر للاستكشاف',
     selected: 'أبرز أعمالي',
-    selectedIntro: 'محاولات لجعل الأمور المعقدة واضحة ومدروسة، من تطبيقات الجوال إلى الواقع الافتراضي.',
+    selectedIntro: '',
     viewCase: 'استعرض المشروع',
     aboutLabel: 'نبذة عني',
-     aboutBody: 'خريجة علوم الحاسب من جامعة الأميرة نورة بنت عبدالرحمن، أركّز على تطوير التطبيقات وتطوير الواقع الممتد (XR). أمتلك خبرة في تطوير تطبيقات الجوال باستخدام Flutter وDart، وبناء تجارب واقع افتراضي غامرة باستخدام Unity لنظارة Meta Quest 3، وتصميم واجهات تتمحور حول المستخدم باستخدام Figma.',
+     aboutBody: 'خريجة علوم الحاسب من جامعة الأميرة نورة بنت عبدالرحمن. أحب تحويل الأفكار إلى تجارب رقمية يستمتع الناس باستخدامها، من تطبيقات الجوال التي تصبح جزءًا من يومهم، إلى تجارب الواقع الممتد التي يعيشونها بكل حواسهم، مع عناية دائمة بالتفاصيل وبالإنسان الذي يقف خلف الشاشة.',
      aboutBody2: 'أكملت التدريب التعاوني في STC بالشراكة مع شركة تاتا للخدمات الاستشارية ضمن قطاع التطبيقات. وسبق أن عملت قائدة ومرشدة في مجتمع مطوري Google في الحرم الجامعي (GDGoC)، وعضوًا في المجلس الاستشاري الطلابي، وقائدة للجودة والتطوير في مبادرة «أجيالنا الواعدة». أتمتع بمهارات التواصل والقيادة وحل المشكلات، مع التزام بالتعلم المستمر والنمو المهني.',
     currently: 'أستكشف حاليًا',
      focus: 'تطوير التطبيقات، وتطوير الواقع الممتد بشقّيه الافتراضي والمعزّز، والتفاعل الغامر باستخدام Unity، والنمو المهني المستمر.',
